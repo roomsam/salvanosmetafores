@@ -164,6 +164,10 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 .btn svg{width:1.15rem;height:1.15rem;fill:currentColor;margin-right:.5rem}
 .qmsg{color:var(--muted);font-size:.9rem;margin:.75rem 0 0}
 .qmsg.err{color:#C0392B;font-weight:700}
+.qmsg.ok{color:#22c55e;font-weight:700}
+.btn.sms[hidden]{display:none}
+.btn.sms{background:#22c55e;border-color:#22c55e;color:#04120a;font-weight:800}
+.qcopy{display:none;margin-top:.75rem;padding:.75rem;border:1px dashed var(--line);border-radius:10px;white-space:pre-wrap;font-size:.9rem;user-select:all;-webkit-user-select:all}
 @media (max-width:720px){.qgrid{grid-template-columns:1fr}}
 .place a.viberlink{font-weight:700;color:#7360F2}
 .place a.review{font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -378,9 +382,11 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
           </label>
         </div>
         <div class="qactions">
+          <button type="button" class="btn sms" data-send="sms" hidden>✉️ Αποστολή με SMS</button>
           <button type="button" class="btn viber" data-send="viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7V22l4.1-2.3c.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.1z"/></svg>Αποστολή με Viber</button>
           <button type="button" class="btn" data-send="email">Αποστολή με email</button>
         </div>
+        <pre class="qcopy" aria-label="Το αίτημά σας"></pre>
         <p class="qmsg" aria-live="polite">Ή καλέστε μας: Αλεξανδρούπολη 2551 026528 · Σαμοθράκη 2551 042004 · Κινητό 698 296 4359</p>
       </form>
 
@@ -441,23 +447,41 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
     L.push('Τηλέφωνο: '+v('til'));
     return L.join('\n');
   }
+  var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var smsB=f.querySelector('[data-send=sms]'); if(mob&&smsB) smsB.hidden=false;
+  var box=f.querySelector('.qcopy');
+  function show(t){box.textContent=t;box.style.display='block'}
+  function copy(t){try{if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true},function(){return old(t)})}}catch(e){}return Promise.resolve(old(t))}
+  function old(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);var ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}}
+  function ok(m){msg.className='qmsg ok';msg.textContent=m}
+  function err(m){msg.className='qmsg err';msg.textContent=m}
+  function mailApp(t){location.href='mailto:alexandroupolitrans@hotmail.com?subject='+encodeURIComponent('Αίτημα προσφοράς — '+v('apo')+' → '+v('pros'))+'&body='+encodeURIComponent(t)}
   f.addEventListener('click',function(e){
     var b=e.target.closest('[data-send]'); if(!b) return;
     var t=build(); if(!t) return;
-    if(b.getAttribute('data-send')==='viber'){
-      location.href='viber://chat?number=%2B306982964359&draft='+encodeURIComponent(t);
-      msg.textContent='Αν δεν άνοιξε το Viber, πατήστε «Αποστολή με email» ή καλέστε μας.';
+    var how=b.getAttribute('data-send');
+    if(how==='sms'){
+      location.href='sms:+306982964359'+(ios?'&':'?')+'body='+encodeURIComponent(t);
+      ok('Άνοιξαν τα μηνύματα με το αίτημα έτοιμο — πατήστε Αποστολή.');
+    } else if(how==='viber'){
+      show(t);
+      copy(t).then(function(c){
+        ok(c?'Το αίτημα αντιγράφηκε. Στο Viber πατήστε παρατεταμένα → Επικόλληση → Αποστολή.':'Αντιγράψτε το κείμενο παρακάτω και στείλτε το στο Viber.');
+        location.href='viber://chat?number='+(ios?'306982964359':'%2B306982964359')+'&draft='+encodeURIComponent(t);
+      });
     } else {
       var subj='Αίτημα προσφοράς — '+v('apo')+' → '+v('pros');
       b.disabled=true; msg.className='qmsg'; msg.textContent='Αποστολή…';
+      var done=false, tm=setTimeout(function(){if(!done){done=true;fail()}},12000);
+      function fail(){show(t);err('Δεν στάλθηκε αυτόματα — ανοίγει το email σας με το αίτημα έτοιμο. Ή καλέστε μας στο 2551 026528 / 698 296 4359.');setTimeout(function(){mailApp(t)},700)}
       fetch('https://formsubmit.co/ajax/alexandroupolitrans@hotmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({_subject:subj,_template:'table',_captcha:'false','Τι στέλνει':v('ti'),'Ποσότητα':v('posotita'),'Από':v('apo'),'Προς':v('pros'),'Περιγραφή':v('perigrafi'),'Όνομα':v('onoma'),'Τηλέφωνο':v('til')})})
       .then(function(r){return r.json()}).then(function(j){
-        if(j&&(j.success===true||j.success==='true')){msg.textContent='✔ Το αίτημα στάλθηκε. Θα σας απαντήσουμε σύντομα με τιμή και ημέρα.';f.reset()}
-        else throw new Error('x');
-      }).catch(function(){
-        msg.className='qmsg err';msg.textContent='Δεν στάλθηκε. Στείλτε με Viber ή καλέστε μας στο 2551 026528.';
-      }).then(function(){b.disabled=false});
+        if(done) return; done=true; clearTimeout(tm);
+        if(j&&(j.success===true||j.success==='true')){ok('✔ Το αίτημα στάλθηκε. Θα σας απαντήσουμε σύντομα με τιμή και ημέρα.');box.style.display='none';f.reset()}
+        else fail();
+      }).catch(function(){if(done) return; done=true; clearTimeout(tm); fail()}).then(function(){b.disabled=false});
     }
   });
 })();
