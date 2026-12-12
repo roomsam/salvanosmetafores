@@ -162,6 +162,15 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 .qactions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem;align-items:center}
 .btn.viber{background:#7360F2;border-color:#7360F2;color:#fff}
 .btn svg{width:1.15rem;height:1.15rem;fill:currentColor;margin-right:.5rem}
+.jmi-hero{display:flex;align-items:center;gap:.9rem;width:100%;max-width:440px;padding:.75rem 1.1rem .75rem .75rem;border-radius:18px;background:linear-gradient(135deg,#0d1422,#11203a);border:1.5px solid var(--accent);color:#e8edf4;text-decoration:none;box-shadow:0 0 0 0 rgba(47,140,255,.5);animation:jmiPulse 2.4s ease-out infinite}
+.jmi-hero svg{width:64px;height:52px;flex:0 0 auto}
+.jmi-hero .jh-txt{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.jmi-hero b{font-size:1.25rem;font-weight:800;line-height:1.1}
+.jmi-hero .jh-sub{font-size:.9rem;color:#c9d1dc}
+.jh-badge{align-self:flex-start;background:var(--accent);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.12em;padding:.2rem .55rem;border-radius:999px}
+.jmi-hero:hover{border-color:#5aa4ff}
+@keyframes jmiPulse{0%{box-shadow:0 0 0 0 rgba(47,140,255,.45)}70%{box-shadow:0 0 0 14px rgba(47,140,255,0)}100%{box-shadow:0 0 0 0 rgba(47,140,255,0)}}
+@media (prefers-reduced-motion:reduce){.jmi-hero{animation:none}}
 .jmi-head{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem}
 .jmi-logo{width:180px;height:auto;flex:0 0 auto}
 .jmi-head>div{flex:1 1 280px;min-width:0}
@@ -219,7 +228,10 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
       <h1>Από τη Σαμοθράκη σε όλη την Ελλάδα.</h1>
       <p>Μεταφορές από και προς Σαμοθράκη, Αλεξανδρούπολη και Θεσσαλονίκη, με αποθήκευση και διανομή.</p>
       <div class="actions">
-        <a class="btn primary" href="#prosfora">Just Move It · Ζήτα τιμή</a>
+        <a class="jmi-hero" href="#prosfora" aria-label="Just Move It, νέα υπηρεσία: ζήτα τιμή">
+          <svg viewBox="0 0 320 260" aria-hidden="true"><rect x="84" y="58" width="180" height="146" rx="6" fill="#e8edf4"/><text x="174" y="118" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="900" font-size="38" fill="#05070d">JUST</text><text x="174" y="160" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="900" font-size="38" fill="#05070d">MOVE <tspan fill="#2f8cff">IT</tspan></text><g fill="none" stroke="#2f8cff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M56 22 Q58 12 70 12 L70 212"/><line x1="70" y1="212" x2="268" y2="212"/></g><circle cx="86" cy="230" r="20" fill="#0d1422" stroke="#2f8cff" stroke-width="10"/></svg>
+          <span class="jh-txt"><span class="jh-badge">ΝΕΑ ΥΠΗΡΕΣΙΑ</span><b>Just Move It</b><span class="jh-sub">Ζήτα τιμή για τη μεταφορά σου →</span></span>
+        </a>
         <a class="btn" href="#dromologia">Δείτε τα δρομολόγια</a>
       </div>
     </div>
