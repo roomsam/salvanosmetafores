@@ -162,6 +162,11 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 .qactions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem;align-items:center}
 .btn.viber{background:#7360F2;border-color:#7360F2;color:#fff}
 .btn svg{width:1.15rem;height:1.15rem;fill:currentColor;margin-right:.5rem}
+.jmi-head{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem}
+.jmi-logo{width:180px;height:auto;flex:0 0 auto}
+.jmi-head>div{flex:1 1 280px;min-width:0}
+.jmi-new{margin:0 0 .25rem;color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.8rem}
+.btn.jmi-call{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
 .qmsg{color:var(--muted);font-size:.9rem;margin:.75rem 0 0}
 .qmsg.err{color:#C0392B;font-weight:700}
 .qmsg.ok{color:#22c55e;font-weight:700}
@@ -214,7 +219,7 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
       <h1>Από τη Σαμοθράκη σε όλη την Ελλάδα.</h1>
       <p>Μεταφορές από και προς Σαμοθράκη, Αλεξανδρούπολη και Θεσσαλονίκη, με αποθήκευση και διανομή.</p>
       <div class="actions">
-        <a class="btn primary" href="#prosfora">Ζητήστε προσφορά</a>
+        <a class="btn primary" href="#prosfora">Just Move It · Ζήτα τιμή</a>
         <a class="btn" href="#dromologia">Δείτε τα δρομολόγια</a>
       </div>
     </div>
@@ -343,48 +348,98 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 
   <section class="block" id="epikoinonia">
     <div class="wrap">
-      <h2>Πείτε μας τι στέλνετε</h2>
-      <p class="lead">Τι είναι, πόσο είναι και πού πάει. Σας απαντάμε με τιμή και ημέρα παράδοσης.</p>
-      <form class="quote" id="prosfora" novalidate>
-        <h3>Ζητήστε προσφορά σε 1 λεπτό</h3>
-        <p class="sub">Συμπληρώστε τα βασικά και στείλτε τα με Viber ή email. Σας απαντάμε με τιμή και ημέρα παράδοσης.</p>
+      <h2>Just Move It — ζήτα τιμή</h2>
+      <p class="lead">Η νέα υπηρεσία της Μεταφορικής Σαλβανός: γρήγορα και εύκολα, για ιδιώτες και επιχειρήσεις.</p>
+      <form class="quote jmi" id="prosfora" novalidate>
+        <div class="jmi-head">
+          <svg class="jmi-logo" viewBox="0 0 320 260" role="img" aria-label="Λογότυπο Just Move It by Μεταφορική Σαλβανός">
+            <g stroke="#2f8cff" stroke-width="5" stroke-linecap="round" opacity=".55"><line x1="14" y1="96" x2="40" y2="96"/><line x1="6" y1="120" x2="40" y2="120"/><line x1="18" y1="144" x2="40" y2="144"/></g>
+            <rect x="84" y="58" width="180" height="146" rx="6" fill="#e8edf4"/>
+            <rect x="164" y="58" width="20" height="40" fill="#2f8cff" opacity=".35"/>
+            <text x="174" y="118" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="900" font-size="34" fill="#05070d">JUST</text>
+            <text x="174" y="154" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="900" font-size="34" fill="#05070d">MOVE <tspan fill="#2f8cff">IT</tspan></text>
+            <text x="174" y="184" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="700" font-size="10.5" letter-spacing=".6" fill="#3a4659">by ΜΕΤΑΦΟΡΙΚΗ ΣΑΛΒΑΝΟΣ</text>
+            <g fill="none" stroke="#2f8cff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M56 22 Q58 12 70 12 L70 212"/><line x1="70" y1="212" x2="268" y2="212"/></g>
+            <circle cx="86" cy="230" r="20" fill="#0d1422" stroke="#2f8cff" stroke-width="8"/><circle cx="86" cy="230" r="5" fill="#2f8cff"/>
+          </svg>
+          <div>
+            <p class="jmi-new">ΝΕΑ ΥΠΗΡΕΣΙΑ</p>
+            <h3>Just Move It</h3>
+            <p class="sub">Θέλεις μεταφορά; Πες μας τι και πού, και σου στέλνουμε τιμή. Για ιδιώτες και επιχειρήσεις: έπιπλα, ηλεκτρικές συσκευές, δέματα, μικρομεταφορές.</p>
+            <a class="btn jmi-call" href="tel:+306982964359">📞 Κάλεσέ μας τώρα</a>
+          </div>
+        </div>
         <div class="qgrid">
-          <label>Τι στέλνετε
+          <label>Τι μεταφέρουμε
             <select name="ti" required>
               <option value="">Επιλέξτε…</option>
-              <option>Δέμα / δέματα</option>
+              <option>Έπιπλο</option>
+              <option>Ηλεκτρική συσκευή</option>
+              <option>Κούτες / δέματα</option>
               <option>Παλέτα / παλέτες</option>
-              <option>Έπιπλο / ογκώδες αντικείμενο</option>
               <option>Οικοδομικά υλικά</option>
-              <option>Αποθήκευση παλετών</option>
-              <option>Μετακόμιση</option>
               <option>Άλλο</option>
             </select>
           </label>
-          <label>Ποσότητα
-            <input name="posotita" type="text" autocomplete="off" placeholder="π.χ. 3 δέματα, 2 παλέτες, 1 καναπές">
+          <label>Πόσα τεμάχια
+            <input name="posotita" type="text" autocomplete="off" placeholder="π.χ. 1 καναπές 3θέσιος, 2 κούτες">
           </label>
-          <label>Από
-            <input name="apo" type="text" list="topoi" required placeholder="π.χ. Αλεξανδρούπολη">
+          <label>Μέγεθος
+            <select name="megethos">
+              <option value="">Επιλέξτε…</option>
+              <option>Μικρό</option>
+              <option>Μεγάλο</option>
+            </select>
           </label>
-          <label>Προς
-            <input name="pros" type="text" list="topoi" required placeholder="π.χ. Σαμοθράκη">
+          <label>Από πού το παίρνουμε
+            <input name="apo" type="text" list="topoi" required placeholder="Διεύθυνση ή κατάστημα">
           </label>
-          <datalist id="topoi"><option value="Αλεξανδρούπολη"><option value="Σαμοθράκη"><option value="Θεσσαλονίκη"><option value="Άλλος προορισμός"></datalist>
-          <label class="full">Περιγραφή <small>προαιρετικά — βάρος, διαστάσεις, όροφος, ημερομηνία</small>
-            <textarea name="perigrafi"></textarea>
+          <label>Πού πάει
+            <input name="pros" type="text" list="topoi" required placeholder="Διεύθυνση, περιοχή ή χωριό">
+          </label>
+          <datalist id="topoi"><option value="Αλεξανδρούπολη"><option value="Σαμοθράκη"><option value="Θεσσαλονίκη"></datalist>
+          <label>Παράδοση
+            <select name="orofos">
+              <option value="">Επιλέξτε…</option>
+              <option>Πεζοδρόμιο</option>
+              <option>Ισόγειο (μέσα)</option>
+              <option>1ος όροφος</option>
+              <option>2ος όροφος</option>
+              <option>3ος όροφος</option>
+              <option>4ος όροφος</option>
+              <option>5ος όροφος</option>
+              <option>6ος όροφος</option>
+            </select>
+          </label>
+          <label>Ασανσέρ
+            <select name="asanser">
+              <option value="">Επιλέξτε…</option>
+              <option>Ναι</option>
+              <option>Όχι</option>
+            </select>
+          </label>
+          <label>Πότε
+            <select name="pote">
+              <option value="">Επιλέξτε…</option>
+              <option>Σήμερα</option>
+              <option>Αύριο</option>
+              <option>Μέσα στην εβδομάδα</option>
+              <option>Θα συνεννοηθούμε</option>
+            </select>
+          </label>
+          <label class="full">Σημείωση <small>προαιρετικά</small>
+            <textarea name="perigrafi" placeholder="π.χ. στενή σκάλα, παραλαβή από JYSK"></textarea>
           </label>
           <label>Όνομα
             <input name="onoma" type="text" autocomplete="name">
           </label>
-          <label>Τηλέφωνο
+          <label>Κινητό
             <input name="til" type="tel" autocomplete="tel" required inputmode="tel">
           </label>
         </div>
         <div class="qactions">
-          <button type="button" class="btn sms" data-send="sms" hidden>✉️ Αποστολή με SMS</button>
-          <button type="button" class="btn viber" data-send="viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7V22l4.1-2.3c.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.1z"/></svg>Αποστολή με Viber</button>
-          <button type="button" class="btn" data-send="email">Αποστολή με email</button>
+          <button type="button" class="btn viber" data-send="viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7V22l4.1-2.3c.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.1z"/></svg>Ζήτα τιμή στο Viber</button>
+          <button type="button" class="btn" data-send="email">Επιχείρηση; Αποστολή με email</button>
         </div>
         <pre class="qcopy" aria-label="Το αίτημά σας"></pre>
         <p class="qmsg" aria-live="polite">Ή καλέστε μας: Αλεξανδρούπολη 2551 026528 · Σαμοθράκη 2551 042004 · Κινητό 698 296 4359</p>
@@ -436,13 +491,17 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
   function v(n){var e=f.elements[n];return e?String(e.value||'').trim():''}
   function build(){
     var miss=[];
-    if(!v('ti')) miss.push('τι στέλνετε'); if(!v('apo')) miss.push('από'); if(!v('pros')) miss.push('προς'); if(!v('til')) miss.push('τηλέφωνο');
+    if(!v('ti')) miss.push('τι μεταφέρουμε'); if(!v('apo')) miss.push('από πού'); if(!v('pros')) miss.push('πού πάει'); if(!v('til')) miss.push('κινητό');
     if(miss.length){msg.textContent='Συμπληρώστε: '+miss.join(', ');msg.className='qmsg err';return null}
     msg.textContent=base;msg.className='qmsg';
-    var L=['Αίτημα προσφοράς (salvanosmetafores.com)','Τι: '+v('ti')];
-    if(v('posotita')) L.push('Ποσότητα: '+v('posotita'));
+    var L=['JUST MOVE IT — αίτημα τιμής','Τι: '+v('ti')];
+    if(v('posotita')) L.push('Τεμάχια: '+v('posotita'));
+    if(v('megethos')) L.push('Μέγεθος: '+v('megethos'));
     L.push('Από: '+v('apo'),'Προς: '+v('pros'));
-    if(v('perigrafi')) L.push('Περιγραφή: '+v('perigrafi'));
+    if(v('orofos')) L.push('Παράδοση: '+v('orofos'));
+    if(v('asanser')) L.push('Ασανσέρ: '+v('asanser'));
+    if(v('pote')) L.push('Πότε: '+v('pote'));
+    if(v('perigrafi')) L.push('Σημείωση: '+v('perigrafi'));
     if(v('onoma')) L.push('Όνομα: '+v('onoma'));
     L.push('Τηλέφωνο: '+v('til'));
     return L.join('\n');
@@ -456,7 +515,7 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
   function old(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);var ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}}
   function ok(m){msg.className='qmsg ok';msg.textContent=m}
   function err(m){msg.className='qmsg err';msg.textContent=m}
-  function mailApp(t){location.href='mailto:alexandroupolitrans@hotmail.com?subject='+encodeURIComponent('Αίτημα προσφοράς — '+v('apo')+' → '+v('pros'))+'&body='+encodeURIComponent(t)}
+  function mailApp(t){location.href='mailto:info@salvanosmetafores.com?subject='+encodeURIComponent('Just Move It — '+v('apo')+' → '+v('pros'))+'&body='+encodeURIComponent(t)}
   f.addEventListener('click',function(e){
     var b=e.target.closest('[data-send]'); if(!b) return;
     var t=build(); if(!t) return;
@@ -471,15 +530,15 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
         location.href='viber://chat?number='+(ios?'306982964359':'%2B306982964359')+'&draft='+encodeURIComponent(t);
       });
     } else {
-      var subj='Αίτημα προσφοράς — '+v('apo')+' → '+v('pros');
+      var subj='Just Move It — '+v('apo')+' → '+v('pros');
       b.disabled=true; msg.className='qmsg'; msg.textContent='Αποστολή…';
       var done=false, tm=setTimeout(function(){if(!done){done=true;fail()}},12000);
       function fail(){show(t);err('Δεν στάλθηκε αυτόματα — ανοίγει το email σας με το αίτημα έτοιμο. Ή καλέστε μας στο 2551 026528 / 698 296 4359.');setTimeout(function(){mailApp(t)},700)}
-      fetch('https://formsubmit.co/ajax/alexandroupolitrans@hotmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({_subject:subj,_template:'table',_captcha:'false','Τι στέλνει':v('ti'),'Ποσότητα':v('posotita'),'Από':v('apo'),'Προς':v('pros'),'Περιγραφή':v('perigrafi'),'Όνομα':v('onoma'),'Τηλέφωνο':v('til')})})
+      fetch('https://formsubmit.co/ajax/info@salvanosmetafores.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({_subject:subj,_template:'table',_captcha:'false','Τι':v('ti'),'Τεμάχια':v('posotita'),'Μέγεθος':v('megethos'),'Από':v('apo'),'Προς':v('pros'),'Παράδοση':v('orofos'),'Ασανσέρ':v('asanser'),'Πότε':v('pote'),'Σημείωση':v('perigrafi'),'Όνομα':v('onoma'),'Τηλέφωνο':v('til')})})
       .then(function(r){return r.json()}).then(function(j){
         if(done) return; done=true; clearTimeout(tm);
-        if(j&&(j.success===true||j.success==='true')){ok('✔ Το αίτημα στάλθηκε. Θα σας απαντήσουμε σύντομα με τιμή και ημέρα.');box.style.display='none';f.reset()}
+        if(j&&(j.success===true||j.success==='true')){ok('✔ Το αίτημα στάλθηκε. Θα σας απαντήσουμε σύντομα με τιμή.');box.style.display='none';f.reset()}
         else fail();
       }).catch(function(){if(done) return; done=true; clearTimeout(tm); fail()}).then(function(){b.disabled=false});
     }
