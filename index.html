@@ -171,6 +171,8 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 .jmi-hero:hover{border-color:#5aa4ff}
 @keyframes jmiPulse{0%{box-shadow:0 0 0 0 rgba(47,140,255,.45)}70%{box-shadow:0 0 0 14px rgba(47,140,255,0)}100%{box-shadow:0 0 0 0 rgba(47,140,255,0)}}
 @media (prefers-reduced-motion:reduce){.jmi-hero{animation:none}}
+.svc-jmi{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.svc-jmi svg{width:54px;height:44px}
 .jmi-head{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem}
 .jmi-logo{width:180px;height:auto;flex:0 0 auto}
 .jmi-head>div{flex:1 1 280px;min-width:0}
@@ -313,14 +315,15 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
           </ul>
         </article>
         <article class="service">
-          <p class="kicker">ΚΑΤ' ΟΙΚΟΝ</p>
-          <h3>Παράδοση στο σπίτι</h3>
-          <p>Έπιπλα και ογκώδη αντικείμενα μέχρι την πόρτα σας.</p>
+          <div class="svc-jmi"><svg viewBox="0 0 320 260" aria-hidden="true"><rect x="84" y="58" width="180" height="146" rx="6" fill="#e8edf4"/><text x="174" y="118" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="900" font-size="38" fill="#05070d">JUST</text><text x="174" y="160" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="900" font-size="38" fill="#05070d">MOVE <tspan fill="#2f8cff">IT</tspan></text><g fill="none" stroke="#2f8cff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M56 22 Q58 12 70 12 L70 212"/><line x1="70" y1="212" x2="268" y2="212"/></g><circle cx="86" cy="230" r="20" fill="#0d1422" stroke="#2f8cff" stroke-width="10"/></svg><span class="jh-badge">ΝΕΑ ΥΠΗΡΕΣΙΑ</span></div>
+          <h3>Just Move It · Παράδοση στο σπίτι</h3>
+          <p>Έπιπλα, ηλεκτρικές συσκευές και ογκώδη αντικείμενα μέχρι την πόρτα σας.</p>
           <ul>
             <li>Παράδοση στο πεζοδρόμιο ή μέσα στον χώρο</li>
             <li>Μεταφορά και σε ορόφους</li>
-            <li>Τιμή κατόπιν προσφοράς</li>
+            <li>Τιμή γρήγορα, με ένα μήνυμα</li>
           </ul>
+          <a class="btn jmi-call" href="#prosfora">Ζήτα τιμή</a>
         </article>
       </div>
     </div>
@@ -492,7 +495,7 @@ body{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 
 <nav class="callbar" aria-label="Γρήγορη επικοινωνία"><div>
   <a class="vb" href="viber://chat?number=%2B306982964359"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7V22l4.1-2.3c.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.6-.1 1.1z"/></svg><span>Viber</span></a>
-  <a class="main" href="tel:+302551026528"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Αλεξανδρούπολη</span></a>
+  <a class="main" href="tel:+302551026528"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Αλεξ/πολη</span></a>
   <a href="tel:+302551042004"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Σαμοθράκη</span></a>
   <a href="https://www.instagram.com/salvanos_metafores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 5.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg><span>Instagram</span></a>
 </div></nav>
