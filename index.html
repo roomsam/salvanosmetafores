@@ -110,8 +110,9 @@ h3{font-size:1.15rem;font-weight:700}
 .dv{display:flex;align-items:center;gap:1.1rem;padding:1.3rem 1.4rem;border-radius:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .dv:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(7,26,54,.6)}
 .dv .ib{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;flex:none}
+.dv.b2b .ib.lc{width:84px;height:84px;background:#fff}.dv .ib.lc svg{width:76px;height:66px}
 .dv .ib.jm{width:84px;height:84px;background:#fff;border:1.5px solid #dbe6fb}.dv .ib.jm svg{width:68px;height:74px}
-.wh{display:flex;align-items:center;gap:.8rem;margin:0 0 .9rem}.wh h3{margin:0}.wh svg{width:58px;height:62px;flex:none}
+.wh{display:flex;align-items:center;gap:.8rem;margin:0 0 .9rem}.wh h3{margin:0}.wh svg{width:58px;height:62px;flex:none}.wh svg.wlc{width:66px;height:57px}
 .dv .ib .ic{width:32px;height:32px}
 .dv h3{font-size:1.3rem;margin:0 0 .2rem}
 .dv p{margin:0;font-size:.93rem;line-height:1.5}
@@ -287,6 +288,7 @@ footer a{color:#fff;text-decoration:none}
     <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
     <symbol id="jmi" viewBox="40 0 240 260"><rect x="84" y="58" width="180" height="146" rx="6" fill="#071a36"/><text x="174" y="118" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="38" fill="#fff">JUST</text><text x="174" y="160" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="38" fill="#fff">MOVE <tspan fill="#4d8dff">IT</tspan></text><g fill="none" stroke="#1d6bff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M56 22 Q58 12 70 12 L70 212"/><line x1="70" y1="212" x2="268" y2="212"/></g><circle cx="86" cy="230" r="20" fill="#fff" stroke="#1d6bff" stroke-width="10"/></symbol>
+    <symbol id="lcl" viewBox="20 0 300 260"><rect x="36" y="46" width="168" height="134" rx="6" fill="#071a36"/><text x="120" y="98" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="27" fill="#fff">LOGISTICS</text><text x="120" y="130" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="27" fill="#fff">CENTER</text><text x="120" y="164" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="27" fill="#4d8dff">AXD</text><rect x="34" y="182" width="172" height="12" rx="2" fill="#4d8dff"/><g fill="#1d6bff"><rect x="44" y="194" width="16" height="8"/><rect x="112" y="194" width="16" height="8"/><rect x="180" y="194" width="16" height="8"/></g><g fill="none" stroke="#1d6bff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><line x1="222" y1="18" x2="222" y2="210"/><line x1="30" y1="207" x2="222" y2="207"/><path d="M222 64 H258 L276 120"/></g><path d="M232 120 H292 Q302 120 302 130 V206 H232Z" fill="#071a36"/><circle cx="248" cy="222" r="17" fill="#fff" stroke="#1d6bff" stroke-width="9"/><circle cx="292" cy="222" r="13" fill="#fff" stroke="#1d6bff" stroke-width="8"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   </defs>
 </svg>
@@ -337,8 +339,8 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap" id="epixeiriseis">
     <div class="divs">
       <a class="dv b2b" href="#prosfora" data-who="b2b">
-        <span class="ib"><svg class="ic"><use href="#i-ware"/></svg></span>
-        <span><h3>Για επιχειρήσεις</h3><p>Οργανωμένες λύσεις μεταφοράς, αποθήκευσης και διανομής από την αποθήκη μας στο 6ο χλμ. Αλεξανδρούπολης – Συνόρων.</p></span>
+        <span class="ib lc"><svg role="img" aria-label="Λογότυπο Salvanos Logistics Center"><use href="#lcl"/></svg></span>
+        <span><h3>Για επιχειρήσεις — Logistics Center</h3><p>Οργανωμένες λύσεις μεταφοράς, αποθήκευσης και διανομής από την αποθήκη μας στο 6ο χλμ. Αλεξανδρούπολης – Συνόρων.</p></span>
         <svg class="ic ar"><use href="#i-arrow"/></svg>
       </a>
       <a class="dv b2c" id="justmoveit" href="#prosfora" data-who="b2c">
@@ -433,7 +435,7 @@ footer a{color:#fff;text-decoration:none}
       <p class="lead">Απαντάμε γρήγορα με τιμή, στο Viber, στο τηλέφωνο ή στο email σας.</p>
       <div class="qwrap">
         <form class="wiz" id="prosfora" novalidate>
-          <div class="wh"><svg class="wjm" hidden aria-hidden="true"><use href="#jmi"/></svg><h3>Ζήτησε προσφορά</h3></div>
+          <div class="wh"><svg class="wlc" aria-hidden="true"><use href="#lcl"/></svg><svg class="wjm" hidden aria-hidden="true"><use href="#jmi"/></svg><h3>Logistics Center — ζήτα προσφορά</h3></div>
           <ol class="steps" aria-label="Βήματα">
             <li data-s="0" class="on"><i>1</i>Φορτίο</li>
             <li data-s="1"><i>2</i>Διαδρομή</li>
@@ -593,7 +595,7 @@ footer a{color:#fff;text-decoration:none}
     var s=f.elements.ti;if(s.selectedOptions[0]&&s.selectedOptions[0].hidden)s.value='';
     $('.nm',f).textContent=k==='b2b'?'Επωνυμία επιχείρησης':'Όνομα';
     f.elements.onoma.setAttribute('autocomplete',k==='b2b'?'organization':'name');
-    $('h3',f).textContent=k==='b2b'?'Ζήτησε προσφορά':'Just Move It — ζήτα τιμή';$('.wjm',f).toggleAttribute('hidden',k!=='b2c');
+    $('h3',f).textContent=k==='b2b'?'Logistics Center — ζήτα προσφορά':'Just Move It — ζήτα τιμή';$('.wjm',f).toggleAttribute('hidden',k!=='b2c');$('.wlc',f).toggleAttribute('hidden',k!=='b2b');
   }
   $$('.who button',f).forEach(function(b){b.addEventListener('click',function(){setWho(b.dataset.k)})});
   $$('[data-who]').forEach(function(a){a.addEventListener('click',function(){setWho(a.dataset.who);go(0)})});
