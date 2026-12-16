@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salvanos Logistics Center AXD | Μεταφορές, αποθήκευση, διανομή — Αλεξανδρούπολη, Σαμοθράκη</title>
-<meta name="description" content="Salvanos Logistics Center AXD — ΜΕΤΑΦΟΡΙΚΗ ΣΑΛΒΑΝΟΣ. Μεταφορές Θεσσαλονίκη – Αλεξανδρούπολη – Σαμοθράκη, αποθήκευση παλετών, διανομή, ομαδικά φορτία. Just Move It για ιδιώτες. 12 χρόνια στις μεταφορές.">
+<meta name="description" content="Salvanos Logistics Center AXD — ΜΕΤΑΦΟΡΙΚΗ ΣΑΛΒΑΝΟΣ. Μεταφορές Θεσσαλονίκη – Αλεξανδρούπολη – Σαμοθράκη, αποθήκευση παλετών, διανομή, ομαδικά φορτία, ψυγειομεταφορές. Just Move It για ιδιώτες. 12 χρόνια στις μεταφορές.">
 <link rel="canonical" href="https://www.salvanosmetafores.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
@@ -190,7 +190,7 @@ section.alt{background:var(--soft)}
 .routes{display:flex;flex-wrap:wrap;gap:.5rem}
 .rt{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-weight:600;font-size:.9rem}
 .rt u{width:10px;height:10px;border-radius:50%;display:block}
-.c-sam{background:var(--blue)}.c-ret{background:#18b47b}.c-the{background:#f0a020}
+.c-frz{background:#22c3e6}.c-sam{background:var(--blue)}.c-ret{background:#18b47b}.c-the{background:#f0a020}
 .note{font-size:.88rem;color:var(--muted);margin-top:.9rem}
 @media (max-width:900px){.schh{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
 @media (max-width:480px){.days{gap:.3rem}.day{min-height:70px;padding:.45rem 0}.day b{font-size:.82rem}.day .ck{width:20px;height:20px}.day[disabled] small{font-size:.52rem}}
@@ -366,7 +366,7 @@ footer a{color:#fff;text-decoration:none}
         </article>
         <article class="svc">
           <div class="im ico"><svg class="ic"><use href="#i-snow"/></svg></div>
-          <div class="bd"><span class="k">Ψυγειομεταφορές</span><h3>Προϊόντα που θέλουν ψύξη</h3><p>Μεταφορά τροφίμων και ευπαθών προϊόντων. Ενημερώστε μας για τη θερμοκρασία που χρειάζεται το φορτίο.</p><a class="more" href="#prosfora" data-who="b2b">Ζήτα προσφορά →</a></div>
+          <div class="bd"><span class="k">Ψυγειομεταφορές</span><h3>Φορτηγό ψυγείο κάθε Πέμπτη για Σαμοθράκη</h3><p>Ξεχωριστό φορτηγό ψυγείο, επιπλέον του φορτηγού ξηρού φορτίου, για τρόφιμα και ευπαθή προϊόντα.</p><a class="more" href="#prosfora" data-who="b2b">Ζήτα προσφορά →</a></div>
         </article>
         <article class="svc">
           <div class="im"><picture><source srcset="img/apothiki-s.webp 360w, img/apothiki.webp 720w" sizes="(max-width:560px) 36vw, 380px" type="image/webp"><img src="img/apothiki.jpg" alt="Η αποθήκη μας στην Αλεξανδρούπολη" width="720" height="540" loading="lazy" decoding="async"></picture></div>
@@ -523,7 +523,7 @@ footer a{color:#fff;text-decoration:none}
             <div class="grid">
               <label class="full">Είδος φορτίου <span class="req">*</span><span class="fld"><select name="ti" required>
                 <option value="">Επιλέξτε…</option>
-                <option class="o-b2b">Παλέτες</option><option class="o-b2b">Δέματα / κιβώτια</option><option class="o-b2b">Τρόφιμα / προϊόντα ψύξης</option><option class="o-b2b">Αποθήκευση παλετών</option><option class="o-b2b">Διανομή στην Αλεξανδρούπολη</option><option class="o-b2b">Οικοδομικά υλικά</option>
+                <option class="o-b2b">Παλέτες</option><option class="o-b2b">Δέματα / κιβώτια</option><option class="o-b2b">Τρόφιμα / προϊόντα ψύξης (ψυγείο για Σαμοθράκη)</option><option class="o-b2b">Αποθήκευση παλετών</option><option class="o-b2b">Διανομή στην Αλεξανδρούπολη</option><option class="o-b2b">Οικοδομικά υλικά</option>
                 <option class="o-b2c" hidden>Έπιπλο</option><option class="o-b2c" hidden>Ηλεκτρική συσκευή</option><option class="o-b2c" hidden>Κούτες / δέματα</option><option class="o-b2c" hidden>Οικοδομικά υλικά</option>
                 <option>Άλλο</option>
               </select><svg class="ic"><use href="#i-box"/></svg></span></label>
@@ -634,8 +634,8 @@ footer a{color:#fff;text-decoration:none}
   document.addEventListener('click',function(e){if(!sh.hidden&&!sh.contains(e.target))sh.hidden=true});
 
   /* δρομολόγια — ίδια με τον τωρινό ιστότοπο */
-  var R={sam:{c:'c-sam',t:'Προς Σαμοθράκη'},ret:{c:'c-ret',t:'Από Σαμοθράκη'},the:{c:'c-the',t:'Θεσσαλονίκη – Αλεξανδρούπολη'}};
-  var W=[{n:'Δευτέρα',s:'Δευ',r:['the']},{n:'Τρίτη',s:'Τρί',r:['sam','ret','the']},{n:'Τετάρτη',s:'Τετ',r:['the']},{n:'Πέμπτη',s:'Πέμ',r:['sam','the']},{n:'Παρασκευή',s:'Παρ',r:['ret','the']},{n:'Σάββατο',s:'Σάβ',r:[]},{n:'Κυριακή',s:'Κυρ',r:[]}];
+  var R={frz:{c:'c-frz',t:'Φορτηγό ψυγείο για Σαμοθράκη'},sam:{c:'c-sam',t:'Προς Σαμοθράκη'},ret:{c:'c-ret',t:'Από Σαμοθράκη'},the:{c:'c-the',t:'Θεσσαλονίκη – Αλεξανδρούπολη'}};
+  var W=[{n:'Δευτέρα',s:'Δευ',r:['the']},{n:'Τρίτη',s:'Τρί',r:['sam','ret','the']},{n:'Τετάρτη',s:'Τετ',r:['the']},{n:'Πέμπτη',s:'Πέμ',r:['sam','frz','the']},{n:'Παρασκευή',s:'Παρ',r:['ret','the']},{n:'Σάββατο',s:'Σάβ',r:[]},{n:'Κυριακή',s:'Κυρ',r:[]}];
   var today=(new Date().getDay()+6)%7, sel=W[today].r.length?today:0;
   var box=$('.days'), det=$('#dayDetail');
   var ck='<span class="ck"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>';
@@ -674,15 +674,15 @@ footer a{color:#fff;text-decoration:none}
   var dp=$('.dayp',f), hint=$('#dayHint');
   W.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d.s;b.dataset.i=i;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){setDay(day===i?null:i)});dp.appendChild(b)});
   function need(){var a=v('apo').toLowerCase(),p=v('pros').toLowerCase(),sam=/σαμοθρ|σαμοθρά|samothr/;if(sam.test(p))return 'sam';if(sam.test(a))return 'ret';return null}
-  function okDay(i){var r=W[i].r,n=need();return r.length>0&&(!n||r.indexOf(n)>=0)}
+  function okDay(i){var r=W[i].r,n=need();if(n==='sam'&&/ψύξ/.test(v('ti')))return r.indexOf('frz')>=0;return r.length>0&&(!n||r.indexOf(n)>=0)}
   function paintDays(){
     if(day!==null&&!okDay(day))day=null;
     var n=need();
     $$('button',dp).forEach(function(b){var i=+b.dataset.i,ok=okDay(i);b.disabled=!ok;b.title=ok?'':'Δεν υπάρχει δρομολόγιο';b.setAttribute('aria-pressed',day===i)});
-    hint.textContent=n==='sam'?'Προς Σαμοθράκη: Τρίτη και Πέμπτη.':n==='ret'?'Από Σαμοθράκη: Τρίτη και Παρασκευή.':'Οι γκρι ημέρες δεν έχουν δρομολόγιο.';
+    hint.textContent=n==='sam'?(/ψύξ/.test(v('ti'))?'Φορτηγό ψυγείο για Σαμοθράκη: μόνο την Πέμπτη.':'Προς Σαμοθράκη: Τρίτη και Πέμπτη.'):n==='ret'?'Από Σαμοθράκη: Τρίτη και Παρασκευή.':'Οι γκρι ημέρες δεν έχουν δρομολόγιο.';
   }
   function setDay(i){day=(i!==null&&okDay(i))?i:null;paintDays()}
-  f.elements.apo.addEventListener('input',paintDays);f.elements.pros.addEventListener('input',paintDays);
+  f.elements.apo.addEventListener('input',paintDays);f.elements.ti.addEventListener('change',paintDays);f.elements.pros.addEventListener('input',paintDays);
 
   var steps=$$('.steps li',f), panes=$$('.pane',f), back=$('[data-nav="-1"]',f), next=$('[data-nav="1"]',f);
   function req(s){
