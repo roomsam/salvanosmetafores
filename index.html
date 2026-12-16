@@ -152,23 +152,20 @@ section.alt{background:var(--soft)}
 @media (max-width:560px){.svcs{grid-template-columns:1fr}.svc{flex-direction:row}.svc .im{aspect-ratio:auto;width:36%;flex:none}.svc .bd{padding:.85rem}.svc .im.ico .ic{width:40px;height:40px}.svc h3{font-size:1.02rem}}
 
 /* network illustration */
-.net{background:radial-gradient(900px 300px at 50% 120%,rgba(56,163,255,.25),transparent 70%),linear-gradient(180deg,#081c3d,#0a2a5a);color:#fff;position:relative;overflow:hidden}
-.net .stage{position:relative;max-width:1400px;margin:0 auto}
-.net svg.map{display:block;width:100%;height:auto}
-.net .lbl{position:absolute;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .85rem;border-radius:10px;border:1.5px solid rgba(77,141,255,.8);background:rgba(7,26,54,.82);font-weight:700;font-size:clamp(.68rem,1.4vw,1rem);white-space:nowrap;box-shadow:0 0 18px rgba(56,163,255,.35)}
-.net .lbl svg{width:1.1em;height:1.1em;fill:var(--blue2)}
-.net .cap{padding:1.1rem 0 1.4rem;text-align:center;color:#c9d7ef;font-size:.95rem;margin:0 auto}
+.net{background:linear-gradient(180deg,#0a2148,#0a2a5a);color:#fff;position:relative;overflow:hidden}
+.net .stage{max-width:1180px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.net .stage::-webkit-scrollbar{display:none}
+.nimg{position:relative;min-width:100%}
+.nimg img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.node{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #9fd4ff;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+.node:nth-of-type(2){animation-delay:.8s}.node:nth-of-type(3){animation-delay:1.6s}
+@keyframes pulse{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+.shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(140,200,255,.16) 50%,transparent 60%);background-size:250% 100%;animation:shine 6s linear infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.net .cap{padding:1rem 0 1.3rem;text-align:center;color:#c9d7ef;font-size:.95rem;margin:0 auto}
 .net .cap b{color:#fff}
-.flow{stroke-dasharray:60 520;animation:flow 3.2s linear infinite}
-.flow.b{animation-delay:-1.6s}
-@keyframes flow{to{stroke-dashoffset:-580}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.bob{animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px)}}
-.wake{animation:wake 2s linear infinite}
-@keyframes wake{0%{opacity:.7}100%{opacity:.1}}
-@media (max-width:640px){.net .lbl{padding:.2rem .45rem;border-radius:7px;gap:.2rem}}
+.swipe{display:none}
+@media (max-width:700px){.nimg{width:760px}.nimg img{-webkit-mask-image:none;mask-image:none}.net .cap{font-size:.88rem}.swipe{display:block;font-size:.78rem;color:#9fb6da;margin-top:.3rem}}
 
 /* schedule */
 .schh{display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2.5rem;align-items:center}
@@ -388,92 +385,16 @@ footer a{color:#fff;text-decoration:none}
     </div>
   </section>
 
-  <!-- Δίκτυο Θεσσαλονίκη – Αλεξανδρούπολη – Σαμοθράκη: SVG + CSS animation, χωρίς WebGL -->
+  <!-- Δίκτυο Θεσσαλονίκη – Αλεξανδρούπολη – Σαμοθράκη: εικόνα από το πρότυπο + ελαφριά κίνηση με CSS -->
   <section class="net" aria-label="Το δίκτυό μας: Θεσσαλονίκη – Αλεξανδρούπολη – Σαμοθράκη">
-    <div class="stage">
-      <svg class="map" viewBox="0 0 1400 400" role="img" aria-label="Απεικόνιση: φορτηγό από Θεσσαλονίκη στην αποθήκη της Αλεξανδρούπολης και πλοίο προς Σαμοθράκη">
-        <defs>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3570"/><stop offset="1" stop-color="#071a36"/></linearGradient>
-          <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef6"/><stop offset="1" stop-color="#b9c4d4"/></linearGradient>
-          <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a7c"/><stop offset=".5" stop-color="#3f6b44"/><stop offset="1" stop-color="#244a2e"/></linearGradient>
-          <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5a3a"/><stop offset="1" stop-color="#173a26"/></linearGradient>
-          <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          <radialGradient id="lamp"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect x="0" y="230" width="1400" height="170" fill="url(#sea)"/>
-        <g stroke="#3a7bd5" stroke-opacity=".18" stroke-width="2"><path d="M0 268h1400M0 300h1400M0 336h1400M0 372h1400"/></g>
-
-        <!-- Θεσσαλονίκη -->
-        <path d="M0 250 L60 226 L300 222 L340 244 L320 262 L0 266Z" fill="url(#land)"/>
-        <g fill="#cfd8e6"><rect x="40" y="170" width="34" height="60"/><rect x="80" y="150" width="28" height="80"/><rect x="250" y="176" width="40" height="52"/><rect x="292" y="196" width="24" height="32"/></g>
-        <g fill="#9fb0c8"><rect x="74" y="160" width="10" height="70"/><rect x="108" y="150" width="8" height="80"/></g>
-        <g fill="#ffd27a" opacity=".85"><rect x="47" y="180" width="5" height="5"/><rect x="60" y="196" width="5" height="5"/><rect x="88" y="166" width="5" height="5"/><rect x="96" y="188" width="5" height="5"/><rect x="258" y="190" width="5" height="5"/><rect x="272" y="206" width="5" height="5"/></g>
-        <!-- Λευκός Πύργος -->
-        <rect x="150" y="128" width="72" height="100" rx="6" fill="#eef1f5"/>
-        <rect x="150" y="128" width="20" height="100" fill="#d4dbe6"/>
-        <rect x="170" y="98" width="32" height="34" rx="3" fill="#e5e9f0"/>
-        <g fill="#eef1f5"><rect x="148" y="120" width="10" height="10"/><rect x="164" y="120" width="10" height="10"/><rect x="180" y="120" width="10" height="10"/><rect x="196" y="120" width="10" height="10"/><rect x="212" y="120" width="10" height="10"/></g>
-        <g fill="#8392a8"><rect x="181" y="150" width="8" height="12" rx="4"/><rect x="181" y="180" width="8" height="12" rx="4"/></g>
-        <line x1="186" y1="80" x2="186" y2="98" stroke="#cfd8e6" stroke-width="2"/><path d="M186 80h14l-4 5 4 5h-14z" fill="#1d6bff"/>
-
-        <!-- Αλεξανδρούπολη: αποθήκη -->
-        <path d="M420 262 L520 214 L900 214 L960 250 L860 300 L470 300Z" fill="#203048"/>
-        <path d="M470 300 L560 250 L900 250 L860 300Z" fill="#2a3b55"/>
-        <path d="M560 150 L760 150 L760 250 L560 250Z" fill="#d8dee8"/>
-        <path d="M760 150 L840 186 L840 280 L760 250Z" fill="#a9b4c4"/>
-        <path d="M560 150 L640 112 L840 112 L760 150Z" fill="url(#roof)"/>
-        <path d="M640 112 L840 112 L840 186 L760 150Z" fill="#c7d0dd"/>
-        <g stroke="#9aa6b8" stroke-width="2"><path d="M600 131h200M620 122h200"/></g>
-        <rect x="586" y="166" width="150" height="38" rx="4" fill="#fff"/>
-        <text x="661" y="185" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="19" fill="#071a36">SALVANOS</text>
-        <text x="661" y="199" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" fill="#1d6bff">LOGISTICS CENTER AXD</text>
-        <g fill="#3a4a62"><rect x="575" y="214" width="42" height="36"/><rect x="630" y="214" width="42" height="36"/><rect x="685" y="214" width="42" height="36"/></g>
-        <g fill="#ffd27a" opacity=".75"><rect x="575" y="214" width="42" height="5"/><rect x="630" y="214" width="42" height="5"/></g>
-        <circle cx="600" cy="208" r="18" fill="url(#lamp)" opacity=".6"/><circle cx="655" cy="208" r="18" fill="url(#lamp)" opacity=".6"/>
-        <g fill="#c9965a"><rect x="508" y="262" width="22" height="14"/><rect x="534" y="262" width="22" height="14"/><rect x="520" y="248" width="22" height="14"/></g>
-        <g fill="#a6763f"><rect x="508" y="276" width="22" height="3"/><rect x="534" y="276" width="22" height="3"/></g>
-        <g transform="translate(770 262)"><rect x="0" y="0" width="70" height="22" rx="2" fill="#eef1f5"/><rect x="70" y="6" width="20" height="16" rx="3" fill="#1d6bff"/><rect x="76" y="9" width="10" height="6" fill="#bfe0ff"/><circle cx="14" cy="24" r="4" fill="#111"/><circle cx="56" cy="24" r="4" fill="#111"/><circle cx="82" cy="24" r="4" fill="#111"/></g>
-
-        <!-- Σαμοθράκη -->
-        <path d="M1110 262 C1150 220 1190 190 1230 150 C1250 132 1262 126 1276 140 C1300 164 1330 196 1400 232 L1400 290 L1100 290Z" fill="url(#mtn)"/>
-        <path d="M1230 150 C1250 132 1262 126 1276 140 L1262 150 L1248 146Z" fill="#dfe5ec" opacity=".8"/>
-        <path d="M1100 290 C1150 276 1300 272 1400 282 L1400 300 L1095 300Z" fill="#d6c79e" opacity=".55"/>
-        <g fill="#eef1f5"><rect x="1150" y="262" width="12" height="9"/><rect x="1166" y="266" width="10" height="7"/><rect x="1182" y="262" width="12" height="9"/></g>
-
-        <!-- πλοίο -->
-        <g class="bob">
-          <path d="M930 318 C980 322 1040 322 1080 316 L1062 340 L946 340Z" fill="#eef1f5"/>
-          <path d="M946 340 L1062 340 L1058 346 L950 346Z" fill="#1d6bff"/>
-          <rect x="966" y="292" width="80" height="24" rx="3" fill="#f7f9fc"/>
-          <rect x="980" y="276" width="50" height="18" rx="3" fill="#e5eaf1"/>
-          <g fill="#1d6bff"><rect x="972" y="300" width="8" height="6"/><rect x="986" y="300" width="8" height="6"/><rect x="1000" y="300" width="8" height="6"/><rect x="1014" y="300" width="8" height="6"/><rect x="1028" y="300" width="8" height="6"/></g>
-          <rect x="1000" y="264" width="8" height="14" fill="#1d6bff"/>
-        </g>
-        <path class="wake" d="M930 340 C900 342 870 346 830 350" stroke="#bfe0ff" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-        <!-- φωτεινές γραμμές σύνδεσης -->
-        <path id="r1" d="M186 260 C300 320 430 330 520 300 C560 288 600 280 660 296" fill="none" stroke="#38a3ff" stroke-opacity=".35" stroke-width="4"/>
-        <path id="r2" d="M660 296 C760 330 860 352 960 346 C1060 340 1140 300 1200 262" fill="none" stroke="#38a3ff" stroke-opacity=".35" stroke-width="4"/>
-        <g filter="url(#glow)" fill="none" stroke="#7cc4ff" stroke-width="5" stroke-linecap="round">
-          <use href="#r1" class="flow"/><use href="#r1" class="flow b"/>
-          <use href="#r2" class="flow"/><use href="#r2" class="flow b"/>
-        </g>
-        <!-- φορτηγό σε κίνηση -->
-        <g>
-          <g transform="translate(-16 -10)"><rect width="24" height="12" rx="2" fill="#fff"/><rect x="24" y="3" width="8" height="9" rx="2" fill="#1d6bff"/></g>
-          <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion>
-        </g>
-        <g fill="#38a3ff">
-          <circle cx="186" cy="260" r="9" filter="url(#glow)"/><circle cx="186" cy="260" r="9" class="pulse" fill="none" stroke="#7cc4ff" stroke-width="3"/>
-          <circle cx="660" cy="296" r="9" filter="url(#glow)"/><circle cx="660" cy="296" r="9" class="pulse" fill="none" stroke="#7cc4ff" stroke-width="3"/>
-          <circle cx="1200" cy="262" r="9" filter="url(#glow)"/><circle cx="1200" cy="262" r="9" class="pulse" fill="none" stroke="#7cc4ff" stroke-width="3"/>
-        </g>
-      </svg>
-      <span class="lbl" style="left:13.3%;top:73%"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Θεσσαλονίκη</span>
-      <span class="lbl" style="left:47.1%;top:80%"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Αλεξανδρούπολη</span>
-      <span class="lbl" style="left:85.7%;top:73%"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Σαμοθράκη</span>
+    <div class="stage" tabindex="0">
+      <div class="nimg">
+        <picture><source srcset="img/diktyo.webp" type="image/webp"><img src="img/diktyo.jpg" alt="Το δίκτυό μας: Θεσσαλονίκη, αποθήκη SALVANOS Logistics Center AXD στην Αλεξανδρούπολη, πλοίο προς Σαμοθράκη" width="1115" height="224" loading="lazy" decoding="async"></picture>
+        <i class="node" style="left:15.3%;top:61%"></i><i class="node" style="left:47.9%;top:75.5%"></i><i class="node" style="left:88.6%;top:62.5%"></i>
+        <i class="shine" aria-hidden="true"></i>
+      </div>
     </div>
-    <p class="cap wrap"><b>Θεσσαλονίκη → Αλεξανδρούπολη</b> καθημερινά · <b>Αλεξανδρούπολη ⇄ Σαμοθράκη</b> με το πλοίο της γραμμής</p>
+    <p class="cap wrap"><b>Θεσσαλονίκη → Αλεξανδρούπολη</b> καθημερινά · <b>Αλεξανδρούπολη ⇄ Σαμοθράκη</b> με το πλοίο της γραμμής<span class="swipe">← Σύρε για όλη τη διαδρομή →</span></p>
   </section>
 
   <section class="blk" id="dromologia">
@@ -627,6 +548,9 @@ footer a{color:#fff;text-decoration:none}
   /* η κάτω μπάρα κρύβεται όσο φαίνονται τα ίδια κουμπιά κάτω από τη φωτογραφία */
   var bar=$('.bar'), qk=$('.hero .quick');
   if('IntersectionObserver' in window&&qk){new IntersectionObserver(function(es){var vis=es[0].isIntersecting&&getComputedStyle(qk).display!=='none';bar.classList.toggle('off',vis)}).observe(qk)}
+
+  /* δίκτυο: στο κινητό ξεκινά κεντραρισμένο στην Αλεξανδρούπολη */
+  var st=$('.net .stage');if(st&&st.scrollWidth>st.clientWidth)st.scrollLeft=(st.scrollWidth-st.clientWidth)*.45;
 
   /* κλήση: επιλογή αριθμού */
   var sh=$('#callSheet');
