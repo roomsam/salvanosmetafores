@@ -479,8 +479,6 @@ footer a{color:#fff;text-decoration:none}
             </div>
             <div class="acts">
               <button type="button" class="btn" data-send="email">Αποστολή αιτήματος</button>
-              <button type="button" class="btn viber" data-send="viber"><svg><use href="#i-viber"/></svg>Στείλτε στο Viber</button>
-              <button type="button" class="btn outline" data-send="sms" hidden>✉️ Στείλτε με SMS</button>
             </div>
             <pre class="qcopy" aria-label="Το αίτημά σας"></pre>
           </div>
@@ -578,7 +576,7 @@ footer a{color:#fff;text-decoration:none}
 
   /* φόρμα 3 βημάτων */
   var f=$('#prosfora'), msg=$('.qmsg',f), base=msg.textContent, pre=$('.qcopy',f);
-  var step=0, who='b2b', day=null;
+  var step=0, who='b2b', day=null, rid='';
   function v(n){var e=f.elements[n];return e?String(e.value||'').trim():''}
 
   function draw(){
@@ -632,10 +630,9 @@ footer a{color:#fff;text-decoration:none}
   back.addEventListener('click',function(){msg.className='qmsg';msg.textContent=base;go(step-1)});
   steps.forEach(function(l,i){l.addEventListener('click',function(){for(var k=step;k<i;k++){var bad=check(k);if(bad){go(k);f.elements[bad].focus();return}}go(i)})});
 
-  /* αποστολή — ίδιοι τρόποι με τον τωρινό ιστότοπο: Viber, SMS, email (formsubmit → info@) με εφεδρικό mailto */
+  /* αποστολή — ένα κουμπί: φόρμα (λίστα Google + email στο γραφείο), χωρίς να φεύγει ο πελάτης από τη σελίδα */
   var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(mob)$('[data-send=sms]',f).hidden=false;
   function fields(){
     var L=[['Πελάτης',who==='b2b'?'Επιχείρηση':'Ιδιώτης (Just Move It)'],[who==='b2b'?'Επωνυμία':'Όνομα',v('onoma')],['Τηλέφωνο',v('til')],['Email',v('email')],['Φορτίο',v('ti')],['Ποσότητα',v('posotita')],['Βάρος (kg)',v('varos')]];
     if(who==='b2b')L.push(['Συχνότητα',v('syxnotita')]);else L.push(['Παράδοση',v('orofos')],['Ασανσέρ',v('asanser')]);
@@ -649,22 +646,25 @@ footer a{color:#fff;text-decoration:none}
   function show(t){pre.textContent=t;pre.style.display='block'}
   function old(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);var r=document.execCommand('copy');document.body.removeChild(a);return r}catch(e){return false}}
   function copy(t){try{if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true},function(){return old(t)})}}catch(e){}return Promise.resolve(old(t))}
-  function mailApp(t){location.href='mailto:info@salvanosmetafores.com?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(t)}
   f.addEventListener('click',function(e){
     var b=e.target.closest('[data-send]'); if(!b) return;
     for(var s=0;s<3;s++){var bad=check(s);if(bad){go(s);f.elements[bad].focus();return}}
-    var t=text(), how=b.getAttribute('data-send');
-    if(how==='sms'){location.href='sms:+306982964359'+(ios?'&':'?')+'body='+encodeURIComponent(t);ok('Άνοιξαν τα μηνύματα με το αίτημα έτοιμο — πατήστε Αποστολή.')}
-    else if(how==='viber'){show(t);copy(t).then(function(c){ok(c?'Το αίτημα αντιγράφηκε. Στο Viber πατήστε παρατεταμένα → Επικόλληση → Αποστολή.':'Αντιγράψτε το κείμενο παρακάτω και στείλτε το στο Viber.');location.href='viber://chat?number='+(ios?'306982964359':'%2B306982964359')+'&draft='+encodeURIComponent(t)})}
-    else{
+    
+    {
       b.disabled=true;msg.className='qmsg';msg.textContent='Αποστολή…';
-      var done=false,tm=setTimeout(function(){if(!done){done=true;fail();b.disabled=false}},12000);
-      function fail(){show(t);err('Δεν στάλθηκε αυτόματα — ανοίγει το email σας με το αίτημα έτοιμο. Ή καλέστε μας στο 2551 026528 / 698 296 4359.');setTimeout(function(){mailApp(t)},700)}
-      var body={_subject:subj(),_template:'table',_captcha:'false'};fields().forEach(function(x){body[x[0]]=x[1]});if(v('email'))body._replyto=v('email');
-      fetch('https://formsubmit.co/ajax/info@salvanosmetafores.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json()}).then(function(j){if(done)return;done=true;clearTimeout(tm);
-        if(j&&(j.success===true||j.success==='true')){ok('✔ Το αίτημα στάλθηκε. Θα σας απαντήσουμε σύντομα.');pre.style.display='none';f.reset();setWho(who);day=null;paintDays();go(0)} else fail()})
-      .catch(function(){if(done)return;done=true;clearTimeout(tm);fail()}).then(function(){b.disabled=false});
+      rid=rid||Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+      var o={};fields().forEach(function(x){o[x[0]==='Επωνυμία'?'Όνομα':x[0]]=x[1]});
+      var done=false,tm=setTimeout(function(){end(false)},40000);
+      function end(good){if(done)return;done=true;clearTimeout(tm);b.disabled=false;
+        if(good){rid='';ok('✔ Ευχαριστούμε! Λάβαμε το αίτημά σας και θα επικοινωνήσουμε μαζί σας.');pre.style.display='none';f.reset();setWho(who);day=null;paintDays();go(0)}
+        else err('Δεν στάλθηκε. Πατήστε ξανά «Αποστολή αιτήματος» ή καλέστε μας: 2551 026528 / 698 296 4359.');
+        msg.scrollIntoView({block:'center'})}
+      /* έως 3 προσπάθειες· ο ίδιος κωδικός δεν γράφεται δεύτερη φορά στη λίστα */
+      (function send(n){
+        fetch('https://script.google.com/macros/s/AKfycbzmEI23gZGgi6B13aUcgh_2aJN-N_iJmSEYhXg9pJx8DW4WIqqCFNXFqylKMPj99J3J/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:rid,f:o})})
+        .then(function(r){return r.json()}).then(function(j){if(j&&j.ok===true)end(true);else throw 0})
+        .catch(function(){if(done)return;if(n<3)setTimeout(function(){if(!done)send(n+1)},1500);else end(false)});
+      })(1);
     }
   });
 
